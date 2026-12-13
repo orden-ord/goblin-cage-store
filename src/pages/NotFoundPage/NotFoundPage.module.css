@@ -1,0 +1,48 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 58vh;
+  padding-block: 3rem;
+}
+
+.code {
+  font-family: var(--f-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--brass);
+  opacity: 0.55;
+}
+
+.title {
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--ink);
+}
+
+.text {
+  color: var(--ink-3);
+  max-width: 44ch;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.link {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule-strong);
+  transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.link:hover {
+  color: var(--brass-lo);
+  border-color: var(--brass-lo);
+}

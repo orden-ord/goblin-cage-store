@@ -1,0 +1,80 @@
+.wrap {
+  position: relative;
+}
+
+.list {
+  border-top: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------------------- служебное */
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 0.94rem;
+}
+
+.retry {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.retry:hover {
+  background: var(--ink);
+  color: var(--paper-2);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.skeletonRow {
+  display: block;
+  height: 74px;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* картинка раздела всплывает рядом с курсором */
+.preview {
+  position: absolute;
+  z-index: 5;
+  width: 212px;
+  pointer-events: none;
+  translate: -50% -50%;
+  rotate: -2.5deg;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  padding: 5px;
+  box-shadow: 8px 10px 0 rgba(33, 29, 24, 0.12);
+  animation: fadeIn 0.18s var(--ease);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-soft);
+}
+
+@media (hover: none), (max-width: 900px) {
+  .preview {
+    display: none;
+  }
+}

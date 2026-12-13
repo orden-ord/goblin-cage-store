@@ -1,0 +1,93 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 24rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+  height: 2.6rem;
+  padding: 0 0.75rem;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.submit {
+  height: 2.6rem;
+  padding-inline: 1rem;
+  border-radius: 2px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.error {
+  font-size: 0.76rem;
+  color: #d98a7c;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+}
+
+/* на светлом */
+.light .label { color: var(--ink-3); }
+.light .row input {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.light .row input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(180, 128, 47, 0.14); }
+.light .submit {
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-2);
+}
+.light .submit:hover { background: var(--brass-lo); border-color: var(--brass-lo); }
+.light .error { color: var(--oxide); }
+.light .done { color: var(--goblin); }
+
+/* на тёмном */
+.dark .label { color: #b09a78; }
+.dark .row input {
+  border: 1px solid rgba(245, 233, 208, 0.28);
+  background: rgba(0, 0, 0, 0.25);
+  color: #f7ecd6;
+}
+.dark .row input::placeholder { color: #8c7960; }
+.dark .row input:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(180, 128, 47, 0.2); }
+.dark .submit {
+  border: 1.5px solid #6c4a17;
+  background: linear-gradient(180deg, #e5bd74, #b4802f);
+  color: #2a1c0b;
+}
+.dark .submit:hover { transform: translateY(-1px); }
+.dark .done { color: var(--goblin-hi); }

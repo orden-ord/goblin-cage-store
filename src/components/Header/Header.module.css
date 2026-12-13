@@ -1,0 +1,278 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(232, 227, 215, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule-strong);
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.scrolled {
+  background: rgba(238, 233, 222, 0.98);
+  box-shadow: 0 16px 30px -28px rgba(33, 29, 24, 0.9);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  min-height: 74px;
+}
+
+/* --------------------------------------------------------------- навигация */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-inline: auto;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem 0.7rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  transition: color 0.18s var(--ease);
+}
+
+.no {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+  opacity: 0.7;
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.28rem;
+  height: 2px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.34s var(--ease);
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link:hover::after {
+  transform: scaleX(0.45);
+}
+
+.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.active .no {
+  color: var(--brass-lo);
+  opacity: 1;
+}
+
+.active::after {
+  transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------ ярлык корзины */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 0.85rem 0 2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  rotate: -1.4deg;
+  box-shadow: 2px 3px 0 rgba(33, 29, 24, 0.12);
+  transition: rotate 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease), background-color 0.2s var(--ease);
+}
+
+.tag:hover {
+  rotate: 0deg;
+  transform: translateY(-1px);
+  background: #fffaf0;
+  box-shadow: 3px 5px 0 rgba(33, 29, 24, 0.16);
+}
+
+/* пробитое отверстие ярлыка */
+.hole {
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.2px var(--ink), 0 0 0 2px rgba(176, 125, 44, 0.16);
+}
+
+.tagIcon {
+  color: var(--brass-lo);
+}
+
+.tagCount {
+  display: grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding-inline: 4px;
+  margin-left: 0.15rem;
+  background: var(--ink);
+  color: var(--brass-hi);
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.burger {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------- вывеска */
+
+.board {
+  border-top: 1px solid var(--rule-soft);
+  background: rgba(227, 212, 182, 0.4);
+}
+
+.boardInner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 30px;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.dot {
+  opacity: 0.5;
+}
+
+.boardRight {
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------- мобильное */
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav,
+  .board {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+
+  .mobile {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 74px);
+    background: #e8e3d7;
+    padding: 1rem var(--gutter) 2rem;
+    animation: fadeIn 0.22s var(--ease);
+    overflow-y: auto;
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: 0 24px 40px -30px rgba(33, 29, 24, 0.9);
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+  }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 0.2rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--f-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+
+  .mobileNo {
+    font-family: var(--f-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-top: 0.4rem;
+  }
+
+  .mobileLink svg {
+    margin-left: auto;
+    color: var(--ink-4);
+  }
+
+  .mobileActive {
+    color: var(--brass-lo);
+  }
+
+  .mobileBoard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 1.4rem;
+    font-family: var(--f-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+}
+
+@media (max-width: 560px) {
+  .tagLabel {
+    display: none;
+  }
+
+  .tag {
+    padding-right: 0.6rem;
+  }
+}

@@ -1,0 +1,7 @@
+.page {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bottomSpacer {
+  height: clamp(1.5rem, 4vw, 3rem);
+}

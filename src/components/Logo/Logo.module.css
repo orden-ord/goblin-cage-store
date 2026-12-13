@@ -1,0 +1,83 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.logo:hover .mark {
+  transform: rotate(-6deg) scale(1.04);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.name {
+  font-family: var(--f-display);
+  font-size: 1.02rem;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.sub {
+  margin-top: 0.32rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* на бумаге */
+.light .mark {
+  color: var(--brass-lo);
+  background: radial-gradient(circle at 34% 28%, #fdf6e6, #e8d8b6 70%);
+  box-shadow: 0 0 0 1.5px rgba(28, 23, 18, 0.35), 0 0 0 4px rgba(28, 23, 18, 0.04);
+}
+
+.light .name {
+  color: var(--ink);
+}
+
+.light .sub {
+  color: var(--ink-4);
+}
+
+/* на дереве */
+.dark .mark {
+  color: var(--brass-hi);
+  background: radial-gradient(circle at 34% 28%, #4a3320, #20160e 72%);
+  box-shadow: 0 0 0 1.5px var(--brass-lo), 0 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.dark .name {
+  color: #f7ecd6;
+}
+
+.dark .sub {
+  color: #b09a78;
+}
+
+@media (max-width: 420px) {
+  .sub {
+    display: none;
+  }
+}

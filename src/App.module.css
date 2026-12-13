@@ -1,0 +1,29 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1 0 auto;
+  animation: pageIn 0.42s var(--ease) both;
+}
+
+.sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, var(--brass) 35%, var(--brass-hi) 65%, transparent);
+  animation: sweep 0.62s var(--ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    display: none;
+  }
+}

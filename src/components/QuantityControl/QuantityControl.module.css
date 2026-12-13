@@ -1,0 +1,59 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.4rem;
+  color: var(--ink-2);
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.button:hover:not(:disabled) {
+  background: rgba(28, 23, 18, 0.08);
+  color: var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 2.8rem;
+  height: 2.4rem;
+  border: none;
+  border-inline: 1px solid var(--rule);
+  background: transparent;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.sm .button {
+  width: 1.9rem;
+  height: 2rem;
+}
+
+.sm .input {
+  width: 2.2rem;
+  height: 2rem;
+  font-size: 0.85rem;
+}

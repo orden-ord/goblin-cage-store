@@ -1,0 +1,119 @@
+.button {
+  --btn-height: 3.1rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: var(--btn-height);
+  padding-inline: 1.5em;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-family: var(--f-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
+    background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.sm {
+  --btn-height: 2.4rem;
+  font-size: 0.84rem;
+  padding-inline: 1.05em;
+}
+
+.lg {
+  --btn-height: 3.6rem;
+  font-size: 1rem;
+  padding-inline: 1.8em;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.label {
+  display: inline-block;
+}
+
+/* латунь */
+.primary {
+  color: #2a1c0b;
+  border-color: #6c4a17;
+  background: linear-gradient(180deg, #e5bd74 0%, #cf9f47 46%, #b4802f 100%);
+  box-shadow: 0 2px 0 #4d3310, inset 0 1px 0 rgba(255, 246, 226, 0.7),
+    inset 0 -2px 0 rgba(110, 74, 18, 0.3);
+}
+
+.primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 3.5px 0 #4d3310, inset 0 1px 0 rgba(255, 246, 226, 0.85),
+    inset 0 -2px 0 rgba(110, 74, 18, 0.3);
+}
+
+.primary:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 #4d3310, inset 0 3px 8px rgba(80, 52, 8, 0.35);
+}
+
+/* контур */
+.secondary {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: transparent;
+}
+
+.secondary:hover {
+  background: var(--ink);
+  color: var(--paper-2);
+}
+
+/* тихая */
+.ghost {
+  border-color: transparent;
+  color: var(--ink-2);
+  background: transparent;
+  padding-inline: 0.9em;
+}
+
+.ghost:hover {
+  background: rgba(28, 23, 18, 0.07);
+}
+
+/* на тёмном фоне */
+.dark {
+  color: #f5e9d0;
+  border-color: rgba(245, 233, 208, 0.5);
+  background: transparent;
+}
+
+.dark:hover {
+  background: rgba(245, 233, 208, 0.12);
+  border-color: #f5e9d0;
+}
+
+.danger {
+  color: #f8ece0;
+  border-color: #5a231c;
+  background: linear-gradient(180deg, #a8493c, #832f26);
+  box-shadow: 0 2px 0 #4d1c16, inset 0 1px 0 rgba(255, 220, 210, 0.3);
+}
+
+.danger:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 3.5px 0 #4d1c16;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--brass-lo);
+  outline-offset: 3px;
+}

@@ -1,0 +1,353 @@
+.page {
+  padding-block: clamp(1.2rem, 2.4vw, 2rem) clamp(2.4rem, 5vw, 4rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: start;
+  margin-top: clamp(1rem, 2vw, 1.6rem);
+}
+
+/* -------------------------------------------------------------- картинка */
+
+.gallery {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.media {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: 8px 10px 0 rgba(33, 29, 24, 0.08);
+}
+
+/* уголки оттиска */
+.media::before,
+.media::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--rule-strong);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.media::before {
+  top: 5px;
+  left: 5px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.media::after {
+  bottom: 5px;
+  right: 5px;
+  border-left: none;
+  border-top: none;
+}
+
+.plateNo {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.85rem;
+  z-index: 2;
+  font-family: var(--f-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: fadeIn 0.5s var(--ease);
+}
+
+.badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--ink-4);
+  line-height: 1.45;
+}
+
+.note svg {
+  margin-top: 0.1rem;
+  color: var(--brass-lo);
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ описание */
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 0.3rem;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.category:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.title {
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.current {
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.old {
+  font-size: 1.1rem;
+  color: var(--ink-4);
+  text-decoration-thickness: 1.5px;
+}
+
+.description {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+/* ------------------------------------------------------------------ покупка */
+
+.buy {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+  margin-top: 0.2rem;
+}
+
+.toCart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--goblin);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s var(--ease);
+}
+
+.toCart:hover {
+  border-color: currentColor;
+}
+
+.specs {
+  margin: 0.2rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.specs > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.specs dt {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.specs dd {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------- аккордеон */
+
+.details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.details details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.1rem;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary svg {
+  color: var(--ink-4);
+  transition: rotate 0.25s var(--ease);
+}
+
+.details details[open] summary svg {
+  rotate: 180deg;
+}
+
+.details p {
+  padding: 0 0.1rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 56ch;
+  animation: fadeIn 0.3s var(--ease);
+}
+
+/* ---------------------------------------------------------------- похожие */
+
+.related {
+  margin-top: clamp(2.4rem, 5vw, 3.6rem);
+  padding-top: clamp(1.6rem, 3vw, 2.2rem);
+  border-top: 1px solid var(--rule);
+}
+
+.relatedHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+}
+
+.relatedTitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  color: var(--ink);
+}
+
+.relatedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule-strong);
+  transition: color 0.16s var(--ease), gap 0.2s var(--ease);
+}
+
+.relatedLink:hover {
+  color: var(--brass-lo);
+  gap: 0.65rem;
+}
+
+/* --------------------------------------------------------------- загрузка */
+
+.loading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  padding-block: 3rem;
+}
+
+.loadingImage {
+  aspect-ratio: 1;
+  background: linear-gradient(100deg, #ece0c8 30%, #f6eeda 50%, #ece0c8 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+  border: 1px solid var(--rule);
+}
+
+.loadingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 1rem;
+}
+
+.loadingInfo span {
+  height: 1.1rem;
+  border-radius: 2px;
+  background: linear-gradient(100deg, #ece0c8 30%, #f6eeda 50%, #ece0c8 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.loadingInfo span:nth-child(1) { width: 30%; }
+.loadingInfo span:nth-child(2) { width: 75%; height: 2.4rem; }
+.loadingInfo span:nth-child(3) { width: 50%; }
+
+@media (max-width: 900px) {
+  .layout,
+  .loading {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    position: static;
+  }
+
+  .media {
+    max-width: 520px;
+  }
+}

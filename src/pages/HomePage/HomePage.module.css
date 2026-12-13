@@ -1,0 +1,176 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.index {
+  padding-block: clamp(2.6rem, 5vw, 4rem) clamp(2.2rem, 4vw, 3.2rem);
+}
+
+/* ------------------------------------------------------------- скидки */
+
+.sale {
+  padding-block: clamp(2.2rem, 4vw, 3.2rem) clamp(2.6rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+  background:
+    linear-gradient(180deg, rgba(143, 59, 46, 0.045), rgba(143, 59, 46, 0.015));
+}
+
+/* лента карточек с прокруткой — вместо ровной сетки */
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 268px);
+  gap: clamp(0.8rem, 1.4vw, 1.1rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.9rem;
+  margin-inline: -0.2rem;
+  padding-inline: 0.2rem;
+  scrollbar-color: var(--rule-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.rail::-webkit-scrollbar {
+  height: 5px;
+}
+
+.rail::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+
+.railItem {
+  scroll-snap-align: start;
+}
+
+.saleError {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.2rem 0;
+  color: var(--ink-3);
+  font-size: 0.94rem;
+}
+
+/* ------------------------------------------------------------- правила */
+
+.rules {
+  background:
+    linear-gradient(180deg, rgba(26, 23, 18, 0.9), rgba(26, 23, 18, 0.96)),
+    url("../../assets/images/wood-tile.jpg") center / 480px repeat,
+    #262219;
+  color: #f2e5cc;
+  border-block: 2px solid #17140f;
+  padding-block: clamp(2.6rem, 5vw, 4rem);
+}
+
+.rulesInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: start;
+}
+
+.rulesHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  position: sticky;
+  top: 110px;
+}
+
+.rulesKicker {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.rulesTitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.04;
+  color: #fbeed4;
+  max-width: 12ch;
+}
+
+.rulesList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(216, 169, 78, 0.24);
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  grid-template-areas:
+    "no title"
+    "no text";
+  gap: 0.25rem 0.6rem;
+  padding: 1.15rem 1.2rem 1.25rem 0;
+  border-bottom: 1px solid rgba(216, 169, 78, 0.18);
+}
+
+.rule:nth-child(odd) {
+  border-right: 1px solid rgba(216, 169, 78, 0.18);
+}
+
+.rule:nth-child(even) {
+  padding-left: 1.2rem;
+}
+
+.ruleNo {
+  grid-area: no;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  padding-top: 0.35rem;
+}
+
+.ruleTitle {
+  grid-area: title;
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  color: #fbeed4;
+}
+
+.ruleText {
+  grid-area: text;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #bda88a;
+  max-width: 34ch;
+}
+
+@media (max-width: 900px) {
+  .rulesInner {
+    grid-template-columns: 1fr;
+  }
+
+  .rulesHead {
+    position: static;
+  }
+
+  .rulesList {
+    grid-template-columns: 1fr;
+  }
+
+  .rule:nth-child(odd) {
+    border-right: none;
+  }
+
+  .rule:nth-child(even) {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .rail {
+    grid-auto-columns: minmax(200px, 78vw);
+  }
+}

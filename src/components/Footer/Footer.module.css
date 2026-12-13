@@ -1,0 +1,163 @@
+.footer {
+  position: relative;
+  margin-top: auto;
+  background:
+    linear-gradient(180deg, rgba(26, 23, 18, 0.86), rgba(26, 23, 18, 0.95)),
+    url("../../assets/images/wood-tile.jpg") center / 460px repeat,
+    #262219;
+  color: #d5c2a2;
+  border-top: 1px solid rgba(216, 169, 78, 0.3);
+  box-shadow: inset 0 1px 0 rgba(216, 169, 78, 0.22);
+}
+
+/* пунктирная линия отрыва, как у чека */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image: radial-gradient(circle at 3px 0, #e8e3d7 3px, transparent 3px);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr 1fr;
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  padding-block: clamp(2.6rem, 5vw, 3.8rem);
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.about {
+  max-width: 32ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ab9575;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.title {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(216, 169, 78, 0.2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.list a {
+  color: #d5c2a2;
+  transition: color 0.16s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.list a:hover {
+  color: #fbeed4;
+  padding-left: 0.25rem;
+}
+
+.plain li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #ab9575;
+  line-height: 1.45;
+}
+
+.plain svg {
+  color: var(--brass);
+  margin-top: 0.15rem;
+  flex: none;
+}
+
+.plain a:hover {
+  padding-left: 0;
+  color: #fbeed4;
+}
+
+.socials {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid rgba(213, 194, 162, 0.26);
+  border-radius: 50%;
+  color: #d5c2a2;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+
+.socials a:hover {
+  border-color: var(--brass);
+  color: var(--brass-hi);
+  background: rgba(176, 125, 44, 0.12);
+}
+
+.base {
+  border-top: 1px dashed rgba(216, 169, 78, 0.24);
+  background: rgba(0, 0, 0, 0.26);
+}
+
+.baseInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.9rem;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f7c5f;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .baseInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+}
